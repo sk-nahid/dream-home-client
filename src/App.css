@@ -1,0 +1,76 @@
+/* google font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+@import "tailwindcss";
+@plugin "daisyui";
+/* Light Theme: sonartori-light */
+@plugin "daisyui/theme" {
+  name: "dream-home-light";
+  default: true;
+  color-scheme: light;
+
+  --color-primary: #3B82F6; /* Royal Blue */
+  --color-primary-content: #ffffff;
+
+  --color-secondary: #ffffff; /* Card/Section BG */
+  --color-secondary-content: #1E293B;
+
+  --color-accent: #10B981; /* Emerald - Success, Coupon, etc. */
+  --color-accent-content: #ffffff;
+
+  --color-base-100: #F9FAFB; /* Soft Gray - Page BG */
+  --color-base-200: #ffffff; /* Card background */
+  --color-base-300: #E5E7EB; /* Border / Divider */
+  --color-base-content: #1E293B; /* Slate-900 - Primary text */
+
+  --color-neutral: #6B7280; /* Gray-600 - Secondary text */
+  --color-neutral-content: #ffffff;
+
+  --color-info: #3B82F6; /* Info color same as primary */
+  --color-success: #10B981; /* Emerald Green */
+  --color-warning: #F59E0B; /* Amber */
+  --color-error: #EF4444; /* Red */
+
+  /* Text colors */
+  --color-text-primary: #1E293B;    /* Heading, main text (Slate-900) */
+  --color-text-secondary: #6B7280;  /* Paragraphs, less important (Gray-600) */
+}
+
+/* Dark Theme: sonartori-dark */
+@plugin "daisyui/theme" {
+  name: "dream-home-dark";
+  color-scheme: dark;
+
+  --color-primary: #38BDF8; /* Sky Blue */
+  --color-primary-content: #0F172A;
+
+  --color-secondary: #1E293B; /* Card BG */
+  --color-secondary-content: #F1F5F9;
+
+  --color-accent: #34D399; /* Light Green - Accent/success */
+  --color-accent-content: #0F172A;
+
+  --color-base-100: #0F172A; /* Dark Slate - Page BG */
+  --color-base-200: #1E293B; /* Card BG */
+  --color-base-300: #4B5563; /* Border/divider */
+  --color-base-content: #F1F5F9; /* Text primary */
+
+  --color-neutral: #9CA3AF; /* Text secondary */
+  --color-neutral-content: #0F172A;
+
+  --color-info: #0EA5E9; /* Cyan blue - Info */
+  --color-success: #34D399; /* Green - Success */
+  --color-warning: #FBBF24; /* Yellow - Warning */
+  --color-error: #F87171; /* Rose - Error */
+
+  /* Text colors */
+  --color-text-primary: #F1F5F9;    /* Headings, main text (Gray-100) */
+  --color-text-secondary: #9CA3AF;  /* Paragraphs, hint text (Gray-400) */
+}
+
+.inter-font {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight:500;
+  font-style: normal;
+}
