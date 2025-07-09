@@ -24,7 +24,7 @@ const AddressSection = () => {
         
 
         {/* Right: Map */}
-        <div className="md:w-1/2 w-full h-[300px] md:h-[400px] rounded-lg overflow-hidden shadow-md">
+        <div className="md:w-1/2 w-full h-[300px] md:h-[400px] rounded-lg overflow-hidden shadow-md z-10">
          <Map></Map>
         </div>
       </div>

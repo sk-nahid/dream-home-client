@@ -35,7 +35,7 @@ const slides = [
 
 const Banner = () => {
   return (
-    <div className="min-h-[80vh] bg-base-100 px-4 md:px-10">
+    <div className="min-h-[80vh] bg-base-100 px-4 md:px-10 ">
       <Swiper
         modules={[Pagination, Autoplay]}
         pagination={{ clickable: true }}
