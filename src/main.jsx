@@ -21,7 +21,7 @@ createRoot(document.getElementById('root')).render(
     <QueryClientProvider client={queryClient}>
       <ContextProvider>
         <RouterProvider router={router}></RouterProvider>
-        <ToastContainer></ToastContainer>
+        {/* <ToastContainer></ToastContainer> */}
       </ContextProvider>
     </QueryClientProvider>
   </StrictMode>,

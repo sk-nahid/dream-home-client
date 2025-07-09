@@ -7,7 +7,7 @@ import { GoogleAuthProvider } from 'firebase/auth';
 const ContextProvider = ({ children }) => {
     
     //states
-    const [user, setUser] = useState(null)
+    const [user, setUser] = useState({})
     const [loading, setLoading] = useState(true)
 
 
@@ -57,6 +57,7 @@ const ContextProvider = ({ children }) => {
         googleLogin,
         logOut,
         user,
+        loading,
     }
     return <AuthContext value={authInfo}>{children}</AuthContext>
 };

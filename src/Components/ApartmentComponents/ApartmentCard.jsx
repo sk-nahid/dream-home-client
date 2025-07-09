@@ -2,13 +2,15 @@ import React from "react";
 import { FaBed, FaBath, FaCar, FaCouch, FaRulerCombined, FaRegCalendarAlt, FaDoorOpen, FaEye } from "react-icons/fa";
 import useAxiosSecure from "../../Hooks/useAxiosSecure";
 import { QueryClient, useMutation, useQueryClient } from "@tanstack/react-query";
-import { toast } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
 import useAuth from "../../Hooks/useAuth";
+import { useNavigate } from "react-router";
 
 const ApartmentCard = ({ apartment }) => {
     const queryClient = useQueryClient();
     const axiosSecure = useAxiosSecure()
-    const { user } = useAuth()
+    const navigate = useNavigate()
+    const { user, loading } = useAuth()
     const {
         apartmentNo,
         block,
@@ -28,19 +30,22 @@ const ApartmentCard = ({ apartment }) => {
         listedDate,
         _id,
     } = apartment;
+
+
+
     const mutation = useMutation({
         mutationFn: async (data) => {
             const result = await axiosSecure.post('/agreements', data)
             return result.data
         },
-        onSuccess: (res) => {
-            console.log(res.data)
-            toast.success('Agreement request accepted')
+        onSuccess: async (res) => {
 
+            await toast.success('Agreement request accepted')
+            console.log(res.data)
             //update available status
             const updateStatus = { available: false }
             mutationStatus.mutate(updateStatus)
-            
+
         },
         onError: (error) => {
             console.log(error.message)
@@ -54,7 +59,7 @@ const ApartmentCard = ({ apartment }) => {
         },
         onSuccess: () => {
             console.log('hello done')
-            
+
             queryClient.invalidateQueries({ queryKey: ['apartment'] }); // refetch apartments
         },
         onError: (error) => {
@@ -63,7 +68,14 @@ const ApartmentCard = ({ apartment }) => {
     })
 
     const handleAgreement = (apartment) => {
-        const { rentUSD, apartmentNo, block, floor, _id } = apartment
+
+
+        if (!user) {
+            console.log('hit')
+            navigate("/login");
+            return;
+        }
+        const { rentUSD, apartmentNo, block, floor, _id } = apartment;
         const agreementData = {
             rentUSD,
             apartmentNo,
@@ -73,12 +85,8 @@ const ApartmentCard = ({ apartment }) => {
             email: user.email,
             name: user.displayName,
             status: 'pending'
-        }
-        //call use mutation to add agreement
+        };
         mutation.mutate(agreementData)
-
-        //update available status;
-
     }
 
     return (
@@ -143,6 +151,7 @@ const ApartmentCard = ({ apartment }) => {
                     <FaRegCalendarAlt /> Listed: {listedDate}
                 </div>
             </div>
+            <ToastContainer></ToastContainer>
         </div>
     );
 };
