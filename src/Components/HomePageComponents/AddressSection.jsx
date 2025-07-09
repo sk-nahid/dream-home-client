@@ -1,3 +1,4 @@
+import Map from "./map";
 
 
 
@@ -20,10 +21,11 @@ const AddressSection = () => {
           <p className="text-sm text-gray-500">Office Hours: 9:00 AM - 6:00 PM (Sunday–Thursday)</p>
           <p className="text-sm text-gray-500">Contact: +8801XXXXXXXXX</p>
         </div>
+        
 
         {/* Right: Map */}
         <div className="md:w-1/2 w-full h-[300px] md:h-[400px] rounded-lg overflow-hidden shadow-md">
-         
+         <Map></Map>
         </div>
       </div>
     </div>
