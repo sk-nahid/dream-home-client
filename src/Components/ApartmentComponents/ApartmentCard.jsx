@@ -48,7 +48,8 @@ const ApartmentCard = ({ apartment }) => {
 
         },
         onError: (error) => {
-            console.log(error.message)
+            console.log(error)
+            toast.error(error.response.data.error)
         }
     })
     const mutationStatus = useMutation({

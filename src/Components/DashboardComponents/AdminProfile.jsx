@@ -1,10 +1,10 @@
 import React from 'react';
 import useAuth from '../../Hooks/useAuth';
 
-const AdminProfile = () => {
+const AdminProfile = (profile) => {
     
         const { user,loading } = useAuth();
-
+console.log('profile', profile)
     if (loading) {
         return <Loading></Loading>
 }

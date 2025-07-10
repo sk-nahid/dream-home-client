@@ -10,10 +10,11 @@ const Profile = () => {
     const asxiosSecure = useAxiosSecure()
     const { user, loading } = useAuth();
 
+    
     if (loading) {
         return <Loading></Loading>
     }
-    const { data, error, isLoading } = useQuery({
+    const { data:profile, error, isLoading } = useQuery({
         queryKey: ['userRole'],
         queryFn: async () => {
             const result = await asxiosSecure.get(`/users?email=${user.email}`);
@@ -21,19 +22,18 @@ const Profile = () => {
 
         }
     })
-
     if (isLoading) {
         return <Loading></Loading>
     }
 
 
-    if (data.role === 'user') {
-        return <UserProfile></UserProfile>
+    if (profile.role === 'user') {
+        return <UserProfile profile={profile}></UserProfile>
     }
-    if (data.role === 'admin') {
+    if (profile.role === 'admin') {
         return (
             <div>
-                <AdminProfile></AdminProfile>
+                <AdminProfile profile={profile} ></AdminProfile>
             </div>
         )
     }
