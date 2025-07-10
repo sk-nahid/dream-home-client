@@ -27,10 +27,10 @@ const Login = () => {
         const { email, password } = data;
         singIn(email, password)
             .then(async (res) => {
-
-                const lastLogin = { lastLogin: res.user.metadata.lastSignInTime, email: res.user.email }
+                const email= res.user.email
+                const lastLogin = { lastLogin: res.user.metadata.lastSignInTime,  }
                 console.log(lastLogin)
-                const update = await axiosInstance.patch('/users', lastLogin)
+                const update = await axiosInstance.patch(`/users?email=${email}`, lastLogin)
                 console.log(update.data)
                 Swal.fire({
                     position: "center",
@@ -48,10 +48,11 @@ const Login = () => {
     };
     const handleGoogleLogin = () => {
         googleLogin()
-            .then(async(res) => {
-                const lastLogin = { lastLogin: res.user.metadata.lastSignInTime, email: res.user.email }
+            .then(async (res) => {
+                const email= res.user.email
+                const lastLogin = { lastLogin: res.user.metadata.lastSignInTime,  }
                 console.log(lastLogin)
-                const update = await axiosInstance.patch('/users', lastLogin)
+                const update = await axiosInstance.patch(`/users?email=${email}`, lastLogin)
                 console.log(update.data)
                 Swal.fire({
                     position: "top-end",

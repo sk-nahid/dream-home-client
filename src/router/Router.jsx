@@ -9,6 +9,7 @@ import DashboardLayout from "../Layouts/DashboardLayouts";
 import Dashboard from "../pages/DashboardPages/Dashboard";
 import Profile from "../pages/DashboardPages/Profile";
 import AgreementRequest from "../pages/DashboardPages/AgreementRequest";
+import ManageMembers from "../pages/DashboardPages/ManageMembers";
 
 export const router = createBrowserRouter([
   {
@@ -54,6 +55,11 @@ export const router = createBrowserRouter([
       {
         path: 'agreement-request',
         Component:AgreementRequest
+      },
+      {
+        path: 'manage-members',
+        Component:ManageMembers
+        
       }
       
     ]

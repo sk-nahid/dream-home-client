@@ -62,6 +62,11 @@ const DashboardLayout = () => {
                 </Link>
               </li>
               <li>
+                <Link to="manage-members" className="flex items-center gap-2">
+                  <FaHome /> Manage Members
+                </Link>
+              </li>
+              <li>
                 <Link to="/dashboard/users" className="flex items-center gap-2">
                   <FaUsers /> Manage Users
                 </Link>
