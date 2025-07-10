@@ -5,6 +5,10 @@ import Login from "../pages/AuthPages/Login";
 import Register from "../pages/AuthPages/Register";
 import AuthLayouts from "../Layouts/AuthLayouts";
 import Apartment from "../pages/MainPages/Apartment";
+import DashboardLayout from "../Layouts/DashboardLayouts";
+import Dashboard from "../pages/DashboardPages/Dashboard";
+import Profile from "../pages/DashboardPages/Profile";
+import AgreementRequest from "../pages/DashboardPages/AgreementRequest";
 
 export const router = createBrowserRouter([
   {
@@ -33,6 +37,25 @@ export const router = createBrowserRouter([
         path: 'register',
         Component: Register,
       }
+    ]
+  },
+  {
+    path: '/dashboard',
+    element: <DashboardLayout></DashboardLayout>,
+    children: [
+      {
+        index: true,
+        Component:Dashboard
+      },
+      {
+        path: 'profile',
+        Component:Profile
+      },
+      {
+        path: 'agreement-request',
+        Component:AgreementRequest
+      }
+      
     ]
   }
 
