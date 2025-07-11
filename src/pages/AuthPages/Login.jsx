@@ -3,7 +3,7 @@ import { use, useState } from "react";
 import Lottie from "lottie-react";
 import loginAnimation from "../../assets/login.json";
 import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import useAuth from "../../Hooks/useAuth";
 import Swal from "sweetalert2";
 import { toast, ToastContainer } from "react-toastify";

@@ -3,7 +3,7 @@ import { useState } from "react";
 import Lottie from "lottie-react";
 import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
 import registerAnimation from "../../assets/register.json"; // ✅ your path
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import useAuth from "../../Hooks/useAuth"
 import useAxiosInstance from "../../Hooks/useAxiosInstance"
 import { updateProfile } from "firebase/auth";

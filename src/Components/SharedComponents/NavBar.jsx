@@ -1,4 +1,4 @@
-import { Link, NavLink } from "react-router";
+import { Link, NavLink } from "react-router-dom";
 
 import { FaUserCircle } from "react-icons/fa";
 import logo from '../../assets/dream-home-logo.png'

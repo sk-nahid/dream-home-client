@@ -1,4 +1,4 @@
-import { Link, Outlet, useNavigate } from "react-router";
+import { Link, Outlet, useNavigate } from "react-router-dom";
 import { FaBars, FaHome, FaUsers, FaSignOutAlt } from "react-icons/fa";
 import logo from "../assets/dream-home-logo.png"
 import useAuth from "../Hooks/useAuth";
@@ -9,7 +9,7 @@ const DashboardLayout = () => {
   const { user, logOut, loading } = useAuth();
   const axiosSecure = useAxiosSecure();
   // const navigate = useNavigate();
-  if (loading) return
+  
 
   const { data: userData,isLoading } = useQuery({
     queryKey: ["userData"],

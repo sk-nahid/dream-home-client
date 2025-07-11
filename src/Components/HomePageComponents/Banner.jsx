@@ -4,7 +4,7 @@ import Lottie from "lottie-react";
 import slide1 from "../../assets/banner.json";
 import slide2 from "../../assets/banner1.json";
 import slide3 from "../../assets/banner2.json";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 
 const slides = [
   {

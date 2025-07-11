@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter } from "react-router-dom";
 import RootLayouts from "../Layouts/RootLayouts";
 import Home from "../pages/MainPages/Home";
 import Login from "../pages/AuthPages/Login";
