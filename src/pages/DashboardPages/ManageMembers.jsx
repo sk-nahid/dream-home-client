@@ -1,14 +1,15 @@
 import React from 'react';
 import useAxiosSecure from '../../Hooks/useAxiosSecure';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import Loading from '../../Components/SharedComponents/Loading';
 
 const ManageMembers = () => {
     const axiosSecure = useAxiosSecure();
+    const queryClient = useQueryClient()
     const { data: users, isLoading } = useQuery({
         queryKey: ['usersData'],
         queryFn: async () => {
-            const result = await axiosSecure.get(`/users?role=member`);
+            const result = await axiosSecure.get(`/users/?role=member`);
             return result.data
         }
     })
@@ -16,11 +17,12 @@ const ManageMembers = () => {
     const removeMember = useMutation({
         mutationFn: async ({ email, changeRole }) => {
             console.log('hello hit')
-            const result = axiosSecure.patch(`/users?email=${email}`,changeRole)
+            const result = axiosSecure.patch(`/users/change-role?email=${email}`,changeRole)
             return result.data
         },
         onSuccess: async () => {
             console.log('success')
+            queryClient.invalidateQueries(['usersData'])
         },
         onError: async (error) => {
             console.log(error)

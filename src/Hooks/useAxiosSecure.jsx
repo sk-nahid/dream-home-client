@@ -1,4 +1,8 @@
+import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
+import useAuth from './useAuth';
+import { useNavigate } from 'react-router';
+import Loading from '../Components/SharedComponents/Loading';
 // import React from 'react';
 // import useAuth from './useAuth';
 // import { useNavigate } from 'react-router';
@@ -13,21 +17,28 @@ const axiosSecure = axios.create({
 
 
 const useAxiosSecure = () => {
-    // const { isLoading } = useUserRole()
-    // const { user, logOut, loading } = useAuth()
+    
+    const { user, logOut, loading } = useAuth()
     // const navigate = useNavigate()
+    const { data: userRole } = useQuery({
+        queryKey: ['userData'],
+        queryFn: async () => {
+            const result = await axiosSecure.get(`/users?email=${user.email}`)
+            return result.data
+        }
+    })
 
-    // if (loading) {
-    //     console.log('problem is here')
-    //     return <Loading></Loading>
-    // }
+    if (loading) {
+        console.log('problem is here')
+        return <Loading></Loading>
+    }
 
-    // axiosSecure.interceptors.request.use(config => {
-    //     config.headers.Authorization = `bearer ${user.accessToken}`
-    //     return config
-    // }, error => {
-    //     console.log(error)
-    // })
+    axiosSecure.interceptors.request.use(config => {
+        config.headers.Authorization = `bearer ${user.accessToken}`
+        return config
+    }, error => {
+        console.log(error)
+    })
 
     // axiosSecure.interceptors.response.use(res => {
     //     return res

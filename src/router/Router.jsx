@@ -10,6 +10,10 @@ import Dashboard from "../pages/DashboardPages/Dashboard";
 import Profile from "../pages/DashboardPages/Profile";
 import AgreementRequest from "../pages/DashboardPages/AgreementRequest";
 import ManageMembers from "../pages/DashboardPages/ManageMembers";
+import AdminPrivateRoute from "../Components/PrivateRoute/AdminPrivateRoute";
+import MakeAnnouncement from "../pages/DashboardPages/MakeAnnouncement";
+import AddCoupon from "../pages/DashboardPages/AddCoupon";
+import Announcement from "../pages/DashboardPages/Announcement";
 
 export const router = createBrowserRouter([
   {
@@ -54,12 +58,24 @@ export const router = createBrowserRouter([
       },
       {
         path: 'agreement-request',
-        Component:AgreementRequest
+        element:<AdminPrivateRoute><AgreementRequest></AgreementRequest></AdminPrivateRoute>
       },
       {
         path: 'manage-members',
-        Component:ManageMembers
+        element: <AdminPrivateRoute><ManageMembers></ManageMembers></AdminPrivateRoute>
         
+      },
+      {
+        path: 'make-announcement',
+        element:<AdminPrivateRoute><MakeAnnouncement></MakeAnnouncement></AdminPrivateRoute>
+      },
+      {
+        path: 'add-coupons',
+        element: <AdminPrivateRoute><AddCoupon></AddCoupon></AdminPrivateRoute>
+      },
+      {
+        path: 'announcements',
+        element: <Announcement></Announcement>
       }
       
     ]

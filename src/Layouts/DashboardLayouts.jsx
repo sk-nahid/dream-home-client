@@ -2,14 +2,31 @@ import { Link, Outlet, useNavigate } from "react-router";
 import { FaBars, FaHome, FaUsers, FaSignOutAlt } from "react-icons/fa";
 import logo from "../assets/dream-home-logo.png"
 import useAuth from "../Hooks/useAuth";
+import { useQuery } from "@tanstack/react-query";
+import useAxiosSecure from "../Hooks/useAxiosSecure";
 
 const DashboardLayout = () => {
-  const { user, logOut } = useAuth();
-  const navigate = useNavigate();
+  const { user, logOut, loading } = useAuth();
+  const axiosSecure = useAxiosSecure();
+  // const navigate = useNavigate();
+  if (loading) return
+
+  const { data: userData,isLoading } = useQuery({
+    queryKey: ["userData"],
+    queryFn: async () => {
+      const result = await axiosSecure.get(`/users?email=${user.email}`)
+      return result.data
+    }
+  })
+
+  if (isLoading) {
+    return
+  }
+  console.log(userData)
 
   const handleLogout = async () => {
     await logOut();
-    navigate("/login");
+    
   };
 
   return (
@@ -42,7 +59,7 @@ const DashboardLayout = () => {
           {/* Top logo & menu */}
           <div>
             <Link to="/" className="text-2xl font-bold text-primary mb-6 block">
-             <img src={logo} alt="" />
+              <img src={logo} alt="" />
             </Link>
 
             <ul className="menu space-y-2">
@@ -57,15 +74,33 @@ const DashboardLayout = () => {
                 </Link>
               </li>
               <li>
-                <Link to="agreement-request" className="flex items-center gap-2">
-                  <FaHome /> Agreement Request
+                <Link to="announcements" className="flex items-center gap-2">
+                  <FaHome /> Announcements
                 </Link>
               </li>
-              <li>
-                <Link to="manage-members" className="flex items-center gap-2">
-                  <FaHome /> Manage Members
-                </Link>
-              </li>
+
+              {userData.role ==="admin" && <>
+                <li>
+                  <Link to="agreement-request" className="flex items-center gap-2">
+                    <FaHome /> Agreement Request
+                  </Link>
+                </li>
+                <li>
+                  <Link to="manage-members" className="flex items-center gap-2">
+                    <FaHome /> Manage Members
+                  </Link>
+                </li>
+                <li>
+                  <Link to="make-announcement" className="flex items-center gap-2">
+                    <FaHome /> Make Announcement
+                  </Link>
+                </li>
+                <li>
+                  <Link to="add-coupons" className="flex items-center gap-2">
+                    <FaHome /> Add Coupons
+                  </Link>
+                </li>
+              </>}
               <li>
                 <Link to="/dashboard/users" className="flex items-center gap-2">
                   <FaUsers /> Manage Users
