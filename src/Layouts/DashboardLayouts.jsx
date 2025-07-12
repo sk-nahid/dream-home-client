@@ -9,9 +9,9 @@ const DashboardLayout = () => {
   const { user, logOut, loading } = useAuth();
   const axiosSecure = useAxiosSecure();
   // const navigate = useNavigate();
-  
 
-  const { data: userData,isLoading } = useQuery({
+
+  const { data: userData, isLoading } = useQuery({
     queryKey: ["userData"],
     queryFn: async () => {
       const result = await axiosSecure.get(`/users?email=${user.email}`)
@@ -26,7 +26,7 @@ const DashboardLayout = () => {
 
   const handleLogout = async () => {
     await logOut();
-    
+
   };
 
   return (
@@ -78,8 +78,20 @@ const DashboardLayout = () => {
                   <FaHome /> Announcements
                 </Link>
               </li>
+              {userData.role === "member" && <>
+                <li>
+                  <Link to="make-payment" className="flex items-center gap-2">
+                    <FaHome /> Make Payments
+                  </Link>
+                </li>
+                <li>
+                  <Link to="payments-history" className="flex items-center gap-2">
+                    <FaHome /> Payments History
+                  </Link>
+                </li>
+              </>}
 
-              {userData.role ==="admin" && <>
+              {userData.role === "admin" && <>
                 <li>
                   <Link to="agreement-request" className="flex items-center gap-2">
                     <FaHome /> Agreement Request

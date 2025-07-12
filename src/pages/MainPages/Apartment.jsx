@@ -18,7 +18,7 @@ const Apartment = () => {
       
       return result.data; // { data: [...], total: ... }
     }
-  });
+  }); 
 
 
   useEffect(() => {
