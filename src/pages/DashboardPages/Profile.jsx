@@ -9,31 +9,34 @@ import AdminProfile from '../../Components/DashboardComponents/AdminProfile';
 const Profile = () => {
     const asxiosSecure = useAxiosSecure()
     const { user, loading } = useAuth();
-
-    
-    if (loading) {
-        return <Loading></Loading>
-    }
     const { data:profile, error, isLoading } = useQuery({
         queryKey: ['userRole'],
+        enabled:!!user?.email,
         queryFn: async () => {
             const result = await asxiosSecure.get(`/users?email=${user.email}`);
             return result.data
 
         }
     })
+    if (error) {
+        console.log(error)
+    }
+    console.log(profile)
     if (isLoading) {
         return <Loading></Loading>
     }
+    
 
 
-    if (profile.role === 'user') {
+    if (profile?.role === 'user') {
         return <UserProfile profile={profile}></UserProfile>
     }
-    if (profile.role === 'admin') {
+    if (profile?.role === 'admin') {
         return (
             <div>
-                <AdminProfile profile={profile} ></AdminProfile>
+                
+
+                <AdminProfile profile={profile}></AdminProfile>
             </div>
         )
     }
