@@ -18,7 +18,7 @@ const AdminProfile = ({ profile }) => {
 
   // Get user count data
   const { data: userCount = [],refetch } = useQuery({
-    queryKey: ['userData'],
+    queryKey: ['userCount'],
     queryFn: async () => {
       const res = await axiosSecure.get('/users/count/users');
       return res.data;
@@ -33,8 +33,8 @@ const AdminProfile = ({ profile }) => {
   ];
 
   const getCountByRole = (role) => {
-  refetch()
-  if (!Array.isArray(userCount)) return 0;
+  
+  if (!Array.isArray(userCount)) return;
   const found = userCount.find((user) => user.role === role);
   return found?.count || 0;
 };

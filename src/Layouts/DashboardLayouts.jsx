@@ -2,27 +2,31 @@ import { Link, Outlet, useNavigate } from "react-router-dom";
 import { FaBars, FaHome, FaUsers, FaSignOutAlt } from "react-icons/fa";
 import logo from "../assets/dream-home-logo.png"
 import useAuth from "../Hooks/useAuth";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import useAxiosSecure from "../Hooks/useAxiosSecure";
 
 const DashboardLayout = () => {
   const { user, logOut, loading } = useAuth();
   const axiosSecure = useAxiosSecure();
+  const queryClient = useQueryClient();
   // const navigate = useNavigate();
 
 
   const { data: userData, isLoading } = useQuery({
     queryKey: ["userData"],
+    enabled:!!user?.email,
     queryFn: async () => {
       const result = await axiosSecure.get(`/users?email=${user.email}`)
       return result.data
     }
   })
+ 
+
 
   if (isLoading) {
     return
   }
-  console.log(userData)
+
 
   const handleLogout = async () => {
     await logOut();
@@ -63,11 +67,7 @@ const DashboardLayout = () => {
             </Link>
 
             <ul className="menu space-y-2">
-              <li>
-                <Link to="/dashboard" className="flex items-center gap-2">
-                  <FaHome /> Dashboard Home
-                </Link>
-              </li>
+              
               <li>
                 <Link to="profile" className="flex items-center gap-2">
                   <FaHome /> Profile
@@ -78,7 +78,7 @@ const DashboardLayout = () => {
                   <FaHome /> Announcements
                 </Link>
               </li>
-              {userData.role === "member" && <>
+              {userData?.role === "member" && <>
                 <li>
                   <Link to="make-payment" className="flex items-center gap-2">
                     <FaHome /> Make Payments
@@ -91,7 +91,7 @@ const DashboardLayout = () => {
                 </li>
               </>}
 
-              {userData.role === "admin" && <>
+              {userData?.role === "admin" && <>
                 <li>
                   <Link to="agreement-request" className="flex items-center gap-2">
                     <FaHome /> Agreement Request
@@ -113,11 +113,7 @@ const DashboardLayout = () => {
                   </Link>
                 </li>
               </>}
-              <li>
-                <Link to="/dashboard/users" className="flex items-center gap-2">
-                  <FaUsers /> Manage Users
-                </Link>
-              </li>
+              
               {/* Add more items here */}
             </ul>
           </div>
