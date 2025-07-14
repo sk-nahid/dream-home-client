@@ -7,7 +7,7 @@ import useAxiosSecure from '../../Hooks/useAxiosSecure';
 
 const AdminPrivateRoute = ({ children }) => {
     const axiosSecure = useAxiosSecure();
-    const { user, loading } = useAuth();
+    const { user, loading,logOut } = useAuth();
     const location = useLocation();
 
     // Always call hooks — conditionally enable query
@@ -25,14 +25,14 @@ const AdminPrivateRoute = ({ children }) => {
     }
 
     if (!user) {
-        return <Navigate to="/login" state={{ from: location }} replace />;
+        return <Navigate to="/login" state={location.pathname} replace />;
     }
 
     if (userData?.role === 'admin') {
         return children;
     }
-
-    return <Navigate to="/login" state={{ from: location }} replace />;
+    logOut()
+    return <Navigate to="/login" state={location.pathname} replace />;
 };
 
 export default AdminPrivateRoute;

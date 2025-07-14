@@ -16,6 +16,7 @@ import AddCoupon from "../pages/DashboardPages/AddCoupon";
 import Announcement from "../pages/DashboardPages/Announcement";
 import MakePayment from "../pages/DashboardPages/MakePayment";
 import PaymentsHistory from "../pages/DashboardPages/PaymentsHistory";
+import MemberPrivateRoute from "../Components/PrivateRoute/MemberPrivateRoute";
 
 export const router = createBrowserRouter([
   {
@@ -77,11 +78,11 @@ export const router = createBrowserRouter([
       },
       {
         path: 'make-payment',
-        element:<MakePayment></MakePayment>
+        element:<MemberPrivateRoute><MakePayment></MakePayment></MemberPrivateRoute>
       },
       {
         path: 'payments-history',
-        element:<PaymentsHistory></PaymentsHistory>
+        element:<MemberPrivateRoute><PaymentsHistory></PaymentsHistory></MemberPrivateRoute>
       }
       
     ]

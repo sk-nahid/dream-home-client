@@ -41,7 +41,7 @@ const ApartmentCard = ({ apartment }) => {
         },
         onSuccess: async (res) => {
 
-            await toast.success('Agreement request accepted')
+            
             console.log(res.data)
             //update available status
             const updateStatus = { available: false }
@@ -74,7 +74,7 @@ const ApartmentCard = ({ apartment }) => {
 
         if (!user) {
             console.log('hit')
-            navigate("/login");
+            navigate('/login', { state: location.pathname })
             return;
         }
         const { rentUSD, apartmentNo, block, floor, _id } = apartment;

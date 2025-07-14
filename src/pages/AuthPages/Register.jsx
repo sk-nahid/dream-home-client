@@ -61,7 +61,7 @@ const Register = () => {
                     Swal.fire({
                         position: "top-end",
                         icon: "success",
-                        title: "sing up with google successful",
+                        title: "sing up successful",
                         showConfirmButton: false,
                         timer: 1500
                     });

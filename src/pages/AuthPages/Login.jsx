@@ -23,6 +23,8 @@ const Login = () => {
     const [showPassword, setShowPassword] = useState(false);
     const axiosInstance = useAxiosInstance()
 
+    console.log(location)
+
     const onSubmit = (data) => {
         const { email, password } = data;
         singIn(email, password)

@@ -3,6 +3,7 @@ import ApartmentCard from '../../Components/ApartmentComponents/ApartmentCard';
 import useAxiosInstance from '../../Hooks/useAxiosInstance';
 import { useQuery } from '@tanstack/react-query';
 import ReactPaginate from 'react-paginate';
+import Loading from '../../Components/SharedComponents/Loading'
 
 const Apartment = () => {
   const axiosInstance = useAxiosInstance();
@@ -11,7 +12,7 @@ const Apartment = () => {
   const [maxRent, setMaxRent] = useState(null);
 
   console.log(minRent, maxRent)
-  const { data, isLoading, isError, refetch } = useQuery({
+  const { data, isLoading, isError,isFetched, refetch } = useQuery({
     queryKey: ['apartment', page],
     queryFn: async () => {
       const result = await axiosInstance.get(`/apartments?page=${page}&limit=6&minRent=${minRent}&maxRent=${maxRent}`);
@@ -27,7 +28,7 @@ const Apartment = () => {
 
 
   if (isLoading) {
-    return <span>loading....</span>
+    return <Loading></Loading>
   }
   if (isError) {
     return <span>Error loading apartments.</span>

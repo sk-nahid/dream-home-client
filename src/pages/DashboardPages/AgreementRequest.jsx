@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import useAxiosSecure from '../../Hooks/useAxiosSecure';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import Loading from '../../Components/SharedComponents/Loading';
 import { FaCheck, FaTimes } from 'react-icons/fa';
 import { toast } from 'react-toastify';
@@ -8,6 +8,7 @@ import useAuth from '../../Hooks/useAuth';
 
 const AgreementRequest = () => {
     const axiosSecure = useAxiosSecure();
+    const queryClient =useQueryClient()
     // const [status, setStatus]=useState('')
     const {user}= useAuth()
 
@@ -26,6 +27,7 @@ const AgreementRequest = () => {
         },
         onSuccess: async () => {
             console.log('success');
+            queryClient.invalidateQueries({ queryKey: ['agreements'] })
             // Optionally refetch or show a toast
         },
         onError: async (error) => {
