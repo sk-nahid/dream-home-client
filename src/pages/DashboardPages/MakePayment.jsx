@@ -25,6 +25,7 @@ const MakePayment = () => {
             return result.data;
         }
     });
+    
 
     if (isLoading) {
         return <h1>Loading...</h1>;
@@ -84,7 +85,7 @@ const MakePayment = () => {
 
                             <div className="card-actions mt-2">
                                 <button
-                                    disabled={agreement.status !== "checked"}
+                                    disabled={agreement.status !== "checked" || agreement.paymentStatus==="paid"}
                                     onClick={() => openModal(agreement)}
                                     className="btn btn-primary btn-sm w-full disabled:btn-disabled"
                                 >

@@ -97,7 +97,7 @@ const Register = () => {
                     lastLogin: res.user.metadata.lastSignInTime
                 }
 
-                
+
                 const result = await axiosInstance.post('/users', userData)
                 console.log(result.data)
                 Swal.fire({
@@ -198,9 +198,10 @@ const Register = () => {
                                 placeholder="******"
                                 {...register("password", {
                                     required: "Password is required",
-                                    minLength: {
-                                        value: 6,
-                                        message: "Must be at least 6 characters",
+                                    pattern: {
+                                        value: /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/,
+                                        message:
+                                            "Must have an uppercase, a lowercase, and at least 6 characters",
                                     },
                                 })}
                                 className="input input-bordered w-full pr-10"

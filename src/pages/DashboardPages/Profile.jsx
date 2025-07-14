@@ -5,6 +5,7 @@ import useAuth from '../../Hooks/useAuth';
 import UserProfile from '../../Components/DashboardComponents/UserProfile';
 import Loading from '../../Components/SharedComponents/Loading';
 import AdminProfile from '../../Components/DashboardComponents/AdminProfile';
+import MemberProfile from '../../Components/DashboardComponents/MemberProfile';
 
 const Profile = () => {
     const asxiosSecure = useAxiosSecure()
@@ -30,6 +31,9 @@ const Profile = () => {
 
     if (profile?.role === 'user') {
         return <UserProfile profile={profile}></UserProfile>
+    }
+    if (profile?.role === 'member') {
+        return <MemberProfile profile={profile}></MemberProfile>
     }
     if (profile?.role === 'admin') {
         return (
