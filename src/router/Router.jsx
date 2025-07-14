@@ -52,10 +52,6 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        Component:Dashboard
-      },
-      {
-        path: 'profile',
         Component:Profile
       },
       {

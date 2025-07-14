@@ -48,7 +48,7 @@ const Footer = () => {
         <div>
           <h3 className="text-lg font-semibold mb-2">Follow Us</h3>
           <div className="flex gap-4 text-xl">
-            <a href="https://facebook.com" target="_blank" rel="noreferrer">
+            <a href="https://facebook.com/sknahidbbl" target="_blank" rel="noreferrer">
               <FaFacebookF className="hover:text-blue-600" />
             </a>
             <a href="https://twitter.com" target="_blank" rel="noreferrer">
@@ -57,7 +57,7 @@ const Footer = () => {
             <a href="https://instagram.com" target="_blank" rel="noreferrer">
               <FaInstagram className="hover:text-pink-500" />
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer">
+            <a href="https://www.linkedin.com/in/sknahidbbl" target="_blank" rel="noreferrer">
               <FaLinkedinIn className="hover:text-blue-700" />
             </a>
           </div>

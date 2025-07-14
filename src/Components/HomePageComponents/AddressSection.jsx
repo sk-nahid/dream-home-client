@@ -19,7 +19,7 @@ const AddressSection = () => {
             Bangladesh
           </p>
           <p className="text-sm text-gray-500">Office Hours: 9:00 AM - 6:00 PM (Sunday–Thursday)</p>
-          <p className="text-sm text-gray-500">Contact: +8801XXXXXXXXX</p>
+          <p className="text-sm text-gray-500">Contact: +8801122222222</p>
         </div>
         
 

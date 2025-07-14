@@ -69,7 +69,7 @@ const DashboardLayout = () => {
             <ul className="menu space-y-2">
               
               <li>
-                <Link to="profile" className="flex items-center gap-2">
+                <Link to="/dashboard" className="flex items-center gap-2">
                   <FaHome /> Profile
                 </Link>
               </li>

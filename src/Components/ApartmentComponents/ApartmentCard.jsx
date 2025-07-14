@@ -5,6 +5,7 @@ import { QueryClient, useMutation, useQueryClient } from "@tanstack/react-query"
 import { toast, ToastContainer } from "react-toastify";
 import useAuth from "../../Hooks/useAuth";
 import { useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
 
 const ApartmentCard = ({ apartment }) => {
     const queryClient = useQueryClient();
@@ -87,7 +88,25 @@ const ApartmentCard = ({ apartment }) => {
             name: user.displayName,
             status: 'pending'
         };
-        mutation.mutate(agreementData)
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "info",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, Request!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Swal.fire({
+                    title: "Agreement Request sent",
+                    text: "Your request has been done.",
+                    icon: "success"
+                });
+                mutation.mutate(agreementData)
+            }
+        });
+        
     }
 
     return (
