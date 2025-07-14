@@ -3,7 +3,7 @@ import aboutAnim from "../../assets/about.json"; // or use a relevant image
 
 const AboutUs = () => {
   return (
-    <div className=" bg-base-200 py-16 px-4 md:px-10">
+    <div className=" bg-base-200 py-16 px-4 md:px-10 lora-font">
       <div className="max-w-7xl mx-auto flex flex-col-reverse md:flex-row items-center gap-12">
         
         {/* Left: Text */}
