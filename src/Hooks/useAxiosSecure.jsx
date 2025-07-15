@@ -5,6 +5,7 @@ import useAuth from './useAuth';
 
 const axiosSecure = axios.create({
     baseURL: 'https://dream-home-server-rho.vercel.app',
+    withCredentials: true, 
 });
 
 const useAxiosSecure = () => {
