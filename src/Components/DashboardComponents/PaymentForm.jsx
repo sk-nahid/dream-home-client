@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CardElement, useElements, useStripe } from '@stripe/react-stripe-js';
 import useAxiosSecure from '../../Hooks/useAxiosSecure';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
+import Swal from 'sweetalert2';
+import Loading from "../../Components/SharedComponents/Loading"
 
 const PaymentForm = ({ agreement }) => {
     const stripe = useStripe();
@@ -11,6 +13,8 @@ const PaymentForm = ({ agreement }) => {
     const [paymentMessage, setPaymentMessage] = useState('');
     const [couponCode, setCouponCode] = useState('')
     const [discount, setDiscount] = useState(0);
+    const [pendingApply, setPendingApply] = useState(false);
+
 
     const {
         register,
@@ -18,6 +22,7 @@ const PaymentForm = ({ agreement }) => {
         setError,
         setValue,
         watch,
+        reset,
         formState: { errors },
     } = useForm({
         defaultValues: {
@@ -38,7 +43,7 @@ const PaymentForm = ({ agreement }) => {
         },
         onSuccess: async (data) => {
             const clientSecret = data.clientSecret;
-            console.log(clientSecret)
+
             const result = await stripe.confirmCardPayment(clientSecret, {
                 payment_method: {
                     card: elements.getElement(CardElement),
@@ -49,31 +54,38 @@ const PaymentForm = ({ agreement }) => {
                     },
                 },
             });
-            console.log(result)
+
+
+            Swal.fire({
+                title: "payment successful",
+                icon: "success",
+                draggable: true
+            });
             const paymentHistory = {
                 amountUSD: agreement.rentUSD,
-                email:agreement.email,
+                email: agreement.email,
                 discountPars: `${discount}%`,
                 discountedAmount,
                 transactionId: result.paymentIntent.id,
                 currency: result.paymentIntent.currency,
                 ...(couponCode && { couponCode }),
                 payAt: new Date()
-                
+
             }
 
             if (result.paymentIntent) {
 
                 //update paymentStatus;
                 const updateDoc = { paymentStatus: "paid" }
-                console.log(updateDoc)
+
                 const result = await axiosSecure.patch(`/agreements/${agreement._id}`, updateDoc)
-                console.log(result)
+
 
                 //const payment history
                 const addPaymentHistory = await axiosSecure.post('/payments', paymentHistory)
-                console.log('add history', addPaymentHistory)
 
+
+                reset()
             }
             if (result.error) {
                 setPaymentMessage(result.error.message);
@@ -86,32 +98,43 @@ const PaymentForm = ({ agreement }) => {
             setPaymentMessage('❌ Payment failed. Please try again.');
         },
     });
-    const { data: coupon, isLoading } = useQuery({
-        queryKey: ['coupons'],
-        enabled: !!couponCode,
+    const { data: coupon, isLoading, refetch } = useQuery({
+        queryKey: ['coupons', couponCode],
+        enabled: false, // turn off automatic fetch
         queryFn: async () => {
-            const result = await axiosSecure.get(`/coupons?code=${couponCode}`)
-            return result.data
-        }
-    })
-    if (isLoading) {
-        return <h1>loading...</h1>
-    }
+            const res = await axiosSecure.get(`/coupons?code=${couponCode}`);
+            return res.data;
+        },
+    });
+
+
+    useEffect(() => {
+        if (!couponCode) return;
+
+        // refetch manually when couponCode changes
+        refetch().then(({ data }) => {
+            if (data?.code === couponCode) {
+                setDiscount(data.percentage);
+            } else {
+                setDiscount(0);
+                setError('coupon', {
+                    type: 'manual',
+                    message: 'Invalid coupon code',
+                });
+            }
+        });
+    }, [couponCode, refetch, setError]);
+
+
     console.log(coupon)
-    const handleApplyCoupon = () => {
+    if (isLoading) {
+        return <Loading></Loading>
+    }
+    const handleApplyCoupon = async () => {
         const code = watch('coupon');
-        setCouponCode(code)
-        console.log(coupon.code)
-        if (code === coupon.code) {
-            setDiscount(coupon.percentage);
-        } else {
-            setDiscount(0);
-            setError('coupon', {
-                type: 'manual',
-                message: 'Invalid coupon code',
-            });
-        }
+        setCouponCode(code); // this triggers React Query fetch
     };
+
 
     const onSubmit = () => {
         if (!stripe || !elements) {

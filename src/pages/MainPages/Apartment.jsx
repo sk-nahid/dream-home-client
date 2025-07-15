@@ -11,7 +11,7 @@ const Apartment = () => {
   const [minRent, setMinRent] = useState(null);
   const [maxRent, setMaxRent] = useState(null);
 
-  console.log(minRent, maxRent)
+  
   const { data, isLoading, isError,isFetched, refetch } = useQuery({
     queryKey: ['apartment', page],
     queryFn: async () => {

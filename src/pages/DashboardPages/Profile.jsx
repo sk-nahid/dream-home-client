@@ -22,7 +22,7 @@ const Profile = () => {
     if (error) {
         console.log(error)
     }
-    console.log(profile)
+    
     if (isLoading) {
         return <Loading></Loading>
     }

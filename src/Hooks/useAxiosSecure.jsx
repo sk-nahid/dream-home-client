@@ -26,7 +26,7 @@ const useAxiosSecure = () => {
                 if (status === 403) {
                     // navigate('/forbidden');
                 } else if (status === 401) {
-                    console.log('hit here')
+                    
                     await logOut();
                     navigate('/login');
                 }

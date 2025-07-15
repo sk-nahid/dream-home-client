@@ -16,12 +16,12 @@ const ManageMembers = () => {
     
     const removeMember = useMutation({
         mutationFn: async ({ email, changeRole }) => {
-            console.log('hello hit')
+            
             const result = axiosSecure.patch(`/users/change-role?email=${email}`,changeRole)
             return result.data
         },
         onSuccess: async () => {
-            console.log('success')
+            
             queryClient.invalidateQueries(['usersData'])
         },
         onError: async (error) => {
@@ -36,7 +36,7 @@ const ManageMembers = () => {
         const changeRole = { role:'user' }
         removeMember.mutate({email, changeRole})
     }
-    console.log(users)
+    
     return (
         <div className="w-full overflow-x-auto rounded-lg shadow">
             <table className="table table-zebra w-full">

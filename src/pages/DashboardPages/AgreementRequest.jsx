@@ -5,12 +5,13 @@ import Loading from '../../Components/SharedComponents/Loading';
 import { FaCheck, FaTimes } from 'react-icons/fa';
 import { toast } from 'react-toastify';
 import useAuth from '../../Hooks/useAuth';
+import Swal from 'sweetalert2';
 
 const AgreementRequest = () => {
     const axiosSecure = useAxiosSecure();
-    const queryClient =useQueryClient()
+    const queryClient = useQueryClient()
     // const [status, setStatus]=useState('')
-    const {user}= useAuth()
+    const { user } = useAuth()
 
     const { data: agreementsData, isLoading } = useQuery({
         queryKey: ['agreements'],
@@ -19,16 +20,21 @@ const AgreementRequest = () => {
             return result.data
         }
     })
-    
+
     const updateAgreement = useMutation({
         mutationFn: async ({ email, update }) => {
-           const result= await axiosSecure.patch(`/agreements?email=${email}`, update);
+            const result = await axiosSecure.patch(`/agreements?email=${email}`, update);
             return result.data
         },
         onSuccess: async () => {
-            console.log('success');
+            
+            Swal.fire({
+                    title: "done!",
+                    text: "updated successful.",
+                    icon: "success"
+                });
             queryClient.invalidateQueries({ queryKey: ['agreements'] })
-            // Optionally refetch or show a toast
+            
         },
         onError: async (error) => {
             console.log(error);
@@ -40,18 +46,47 @@ const AgreementRequest = () => {
 
 
     const onAccept = (email) => {
-        console.log(email)
+        
         const update = { status: 'checked' };
-        updateAgreement.mutate({ email, update });
+
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, accept it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                updateAgreement.mutate({ email, update });
+            }
+        });
+
+        
     }
     const onReject = (email, id) => {
-        
+
         const update = { status: 'rejected', id };
-        console.log(update)
-        updateAgreement.mutate({ email, update });
+        
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+               
+                updateAgreement.mutate({ email, update });
+            }
+        });
+
     }
 
-    console.log(agreementsData)
+    
 
     return (
         <div className="w-full overflow-x-auto">

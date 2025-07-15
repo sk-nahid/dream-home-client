@@ -41,8 +41,12 @@ const ApartmentCard = ({ apartment }) => {
         },
         onSuccess: async (res) => {
 
+            Swal.fire({
+                    title: "Agreement Request sent",
+                    text: "Your request has been done.",
+                    icon: "success"
+                });
             
-            console.log(res.data)
             //update available status
             const updateStatus = { available: false }
             mutationStatus.mutate(updateStatus)
@@ -56,11 +60,11 @@ const ApartmentCard = ({ apartment }) => {
     const mutationStatus = useMutation({
         mutationFn: async (data) => {
             const result = await axiosSecure.patch(`/apartments/${_id}`, data);
-            console.log(result.data)
+            
             return result.data
         },
         onSuccess: () => {
-            console.log('hello done')
+            
 
             queryClient.invalidateQueries({ queryKey: ['apartment'] }); // refetch apartments
         },
@@ -73,7 +77,7 @@ const ApartmentCard = ({ apartment }) => {
 
 
         if (!user) {
-            console.log('hit')
+            
             navigate('/login', { state: location.pathname })
             return;
         }
@@ -98,11 +102,7 @@ const ApartmentCard = ({ apartment }) => {
             confirmButtonText: "Yes, Request!"
         }).then((result) => {
             if (result.isConfirmed) {
-                Swal.fire({
-                    title: "Agreement Request sent",
-                    text: "Your request has been done.",
-                    icon: "success"
-                });
+                
                 mutation.mutate(agreementData)
             }
         });

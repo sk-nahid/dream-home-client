@@ -23,7 +23,7 @@ const Login = () => {
     const [showPassword, setShowPassword] = useState(false);
     const axiosInstance = useAxiosInstance()
 
-    console.log(location)
+    
 
     const onSubmit = (data) => {
         const { email, password } = data;
@@ -31,9 +31,9 @@ const Login = () => {
             .then(async (res) => {
                 const email= res.user.email
                 const lastLogin = { lastLogin: res.user.metadata.lastSignInTime,  }
-                console.log(lastLogin)
+                
                 const update = await axiosInstance.patch(`/users?email=${email}`, lastLogin)
-                console.log(update.data)
+                
                 Swal.fire({
                     position: "center",
                     icon: "success",
@@ -53,9 +53,9 @@ const Login = () => {
             .then(async (res) => {
                 const email= res.user.email
                 const lastLogin = { lastLogin: res.user.metadata.lastSignInTime,  }
-                console.log(lastLogin)
+                
                 const update = await axiosInstance.patch(`/users?email=${email}`, lastLogin)
-                console.log(update.data)
+                
                 Swal.fire({
                     position: "top-end",
                     icon: "success",

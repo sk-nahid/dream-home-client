@@ -56,7 +56,7 @@ const Register = () => {
                 }).then(async (res) => {
 
                     const result = await axiosInstance.post('/users', userData)
-                    console.log(result.data)
+                    
 
                     Swal.fire({
                         position: "top-end",
@@ -84,10 +84,10 @@ const Register = () => {
 
     //google sing up
     const handleGoogleLogin = () => {
-        console.log('clicked')
+        
         return googleLogin()
             .then(async (res) => {
-                console.log(res)
+                
                 //userInfo
                 const userData = {
                     name: res.user.displayName,
@@ -99,7 +99,7 @@ const Register = () => {
 
 
                 const result = await axiosInstance.post('/users', userData)
-                console.log(result.data)
+                
                 Swal.fire({
                     position: "top-end",
                     icon: "success",

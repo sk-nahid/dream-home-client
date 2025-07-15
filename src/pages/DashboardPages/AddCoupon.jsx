@@ -39,7 +39,7 @@ const AddCoupon = () => {
     });
 
     const handleInvalidate = (id) => {
-        console.log(id)
+        
         if (window.confirm('Are you sure you want to invalidate this coupon?')) {
             invalidateCoupon.mutate(id);
         }
@@ -50,7 +50,7 @@ const AddCoupon = () => {
     };
 
     const handleFormSubmit = (data) => {
-        console.log(data)
+        
         addCouponMutation.mutate(data);
     };
 
