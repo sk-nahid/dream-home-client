@@ -25,7 +25,7 @@ const useAxiosSecure = () => {
             async error => {
                 const status = error?.response?.status;
                 if (status === 403) {
-                    // navigate('/forbidden');
+                    navigate('/forbidden');
                 } else if (status === 401) {
                     
                     await logOut();

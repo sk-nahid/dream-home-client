@@ -4,6 +4,7 @@ import useAxiosInstance from '../../Hooks/useAxiosInstance';
 import { useQuery } from '@tanstack/react-query';
 import ReactPaginate from 'react-paginate';
 import Loading from '../../Components/SharedComponents/Loading'
+import { ToastContainer } from 'react-toastify';
 
 const Apartment = () => {
   const axiosInstance = useAxiosInstance();
@@ -101,6 +102,7 @@ const Apartment = () => {
           breakClassName="border px-3 py-1 rounded bg-gray-100"
         />
       </div>
+      <ToastContainer></ToastContainer>
     </div>
   );
 };

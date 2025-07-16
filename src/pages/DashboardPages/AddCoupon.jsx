@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import useAxiosSecure from '../../Hooks/useAxiosSecure';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import CouponsForm from '../../Components/DashboardComponents/CouponsForm';
+import Swal from 'sweetalert2';
 
 const AddCoupon = () => {
     const axiosSecure = useAxiosSecure();
@@ -39,10 +40,29 @@ const AddCoupon = () => {
     });
 
     const handleInvalidate = (id) => {
+
+        Swal.fire({
+            title: "Are you sure?",
+            text: "Are you sure you want to invalidate this coupon?",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, Invalidate it!"
+        }).then((result) => {
+            
+            if (result.isConfirmed) {
+                invalidateCoupon.mutate(id);
+                Swal.fire({
+                    title: "Invalidated",
+                    text: "this coupon has been invalidated",
+                    icon: "success"
+                });
+            }
+        });
+
         
-        if (window.confirm('Are you sure you want to invalidate this coupon?')) {
-            invalidateCoupon.mutate(id);
-        }
+
     };
 
     const handleAddCoupon = () => {
@@ -50,7 +70,7 @@ const AddCoupon = () => {
     };
 
     const handleFormSubmit = (data) => {
-        
+
         addCouponMutation.mutate(data);
     };
 

@@ -3,15 +3,20 @@ import { Link, NavLink } from "react-router-dom";
 import { FaUserCircle } from "react-icons/fa";
 import logo from '../../assets/dream-home-logo.png'
 import useAuth from "../../Hooks/useAuth";
+import { toast} from "react-toastify";
 
 const Navbar = () => {
-      const { user,logOut } = useAuth()
-    
+    const { user, logOut } = useAuth()
+
 
 
     const handleLogout = async () => {
         try {
-            await logOut();
+            await logOut().then(() => {
+                    toast.success('Logout Successful')
+                }).catch(error => {
+                    console.log(error)
+                });
         } catch (err) {
             console.error(err.message);
         }
@@ -108,6 +113,7 @@ const Navbar = () => {
                     </ul>
                 </div>
             </div>
+            
         </div>
 
     );

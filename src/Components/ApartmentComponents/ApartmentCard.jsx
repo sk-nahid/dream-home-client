@@ -171,7 +171,7 @@ const ApartmentCard = ({ apartment }) => {
                     <FaRegCalendarAlt /> Listed: {listedDate}
                 </div>
             </div>
-            <ToastContainer></ToastContainer>
+            
         </div>
     );
 };

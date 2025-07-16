@@ -17,11 +17,14 @@ import Announcement from "../pages/DashboardPages/Announcement";
 import MakePayment from "../pages/DashboardPages/MakePayment";
 import PaymentsHistory from "../pages/DashboardPages/PaymentsHistory";
 import MemberPrivateRoute from "../Components/PrivateRoute/MemberPrivateRoute";
+import Error from "../Components/SharedComponents/Error";
+import Forbidden from "../Components/SharedComponents/Forbiden";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     Component: RootLayouts,
+    errorElement:<Error></Error>,
     children: [
       {
         index: true,
@@ -33,6 +36,11 @@ export const router = createBrowserRouter([
       }
     ]
   },
+  {
+    path: '/forbidden',
+    Component:Forbidden,
+   },
+  
   {
     path: '/',
     Component: AuthLayouts,
