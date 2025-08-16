@@ -110,7 +110,7 @@ const ApartmentCard = ({ apartment }) => {
     }
 
     return (
-        <div className="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
+        <div className="bg-base-200 rounded-lg shadow-md overflow-hidden flex flex-col">
             <img
                 src={image}
                 alt={`Apartment ${apartmentNo}`}

@@ -35,7 +35,7 @@ const CouponSection = () => {
               key={index}
               className={`relative card shadow-lg border-2 transition-all duration-300 ${
                 coupon.valid
-                  ? "border-primary bg-secondary hover:shadow-accent"
+                  ? "border-primary bg-secondary hover:shadow-accent-content"
                   : "border-gray-300 bg-gray-100 opacity-70"
               }`}
             >

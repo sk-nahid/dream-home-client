@@ -32,7 +32,7 @@ const ContactUs = () => {
     return (
         <div className="flex flex-col md:flex-row gap-10 py-8 max-w-7xl mx-auto items-center">
             {/* Left: Contact Form */}
-            <div className="flex-1 bg-white p-8 rounded-lg shadow-lg">
+            <div className="flex-1 bg-base-300 p-8 rounded-lg shadow-lg">
                 <h2 className="text-3xl font-bold mb-6">Contact Us</h2>
                 <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
                     <input
@@ -71,9 +71,9 @@ const ContactUs = () => {
             </div>
 
             {/* Right: Contact Details */}
-            <div className="flex-1 bg-gray-50 p-8 rounded-lg shadow-lg w-full ">
+            <div className="flex-1 bg-base-300 p-8 rounded-lg shadow-lg w-full ">
                 <h2 className="text-3xl font-bold mb-6">Get in Touch</h2>
-                <ul className="flex flex-col gap-4 text-gray-700">
+                <ul className="flex flex-col gap-4 text-accent-content">
                     <li>
                         <strong>Phone:</strong> +880 1732717-473332
                     </li>

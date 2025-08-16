@@ -45,7 +45,7 @@ const Navbar = () => {
     );
 
     return (
-        <div className="bg-base-100 shadow-md px-4 md:px-10 fixed top-0 left-0 w-full z-50">
+        <div className="bg-base-300 shadow-md px-4 md:px-10 fixed top-0 left-0 w-full z-50">
             <div className="navbar max-w-7xl mx-auto">
                 {/* Left: Logo */}
 

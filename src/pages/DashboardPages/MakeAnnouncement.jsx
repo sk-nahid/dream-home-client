@@ -99,7 +99,7 @@ const MakeAnnouncement = () => {
     };
 
     return (
-        <div className="max-w-2xl mx-auto mt-10 p-6 bg-white rounded shadow">
+        <div className="max-w-2xl mx-auto mt-10 p-6 bg-base-300 rounded shadow">
             <h2 className="text-2xl font-bold mb-4">Make Announcement</h2>
             <form onSubmit={handleSubmit} className="space-y-4 mb-8">
                 <div>
