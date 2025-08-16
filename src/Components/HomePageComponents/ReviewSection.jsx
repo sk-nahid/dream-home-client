@@ -66,7 +66,7 @@ const ReviewCarousel = () => {
                         <SwiperSlide key={idx}>
                             <motion.div
                                 
-                                className="bg-secondary p-6 rounded-lg shadow-md flex flex-col items-center text-center h-full"
+                                className="bg-secondary/70 p-6 rounded-lg shadow-md flex flex-col items-center text-center h-full"
                             >
                                 <img
                                     src={review.image}

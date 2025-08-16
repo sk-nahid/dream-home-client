@@ -46,7 +46,7 @@ const MakePayment = () => {
                 {agreements.map((agreement, index) => (
                     <div
                         key={index}
-                        className="card bg-base-100 shadow-md border border-base-200"
+                        className="card bg-secondary/60 shadow-md border border-base-200"
                     >
                         <div className="card-body space-y-3">
                             <div className="text-lg font-semibold flex items-center gap-2">
@@ -54,7 +54,7 @@ const MakePayment = () => {
                                 Apt {agreement.apartmentNo} — Block {agreement.block}
                             </div>
 
-                            <p className="flex items-center gap-2 text-sm text-gray-600">
+                            <p className="flex items-center gap-2 text-sm text-gray-50">
                                 <FaBuilding className="text-gray-500" /> Floor: {agreement.floor}
                             </p>
 
@@ -78,7 +78,7 @@ const MakePayment = () => {
                                 </span>
                             </p>
 
-                            <p className="flex items-center gap-2 text-sm text-gray-500">
+                            <p className="flex items-center gap-2 text-sm text-gray-50">
                                 <FaCalendarAlt /> Requested:{" "}
                                 {new Date(agreement.createAt).toLocaleDateString()}
                             </p>

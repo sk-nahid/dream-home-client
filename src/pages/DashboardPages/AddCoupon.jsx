@@ -79,7 +79,7 @@ const AddCoupon = () => {
     };
 
     return (
-        <div className="max-w-3xl mx-auto mt-10 p-6 bg-white rounded shadow">
+        <div className="max-w-3xl mx-auto mt-10 p-6 bg-base-200 rounded shadow">
             <div className="flex justify-end mb-4">
                 <button
                     className="btn btn-primary"

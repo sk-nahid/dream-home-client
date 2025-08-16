@@ -28,7 +28,7 @@ const Navbar = () => {
             <NavLink
                 to="/"
                 className={({ isActive }) =>
-                    isActive ? "text-blue-600 font-semibold" : "hover:text-blue-500"
+                    isActive ? "text-primary font-semibold" : "hover:text-secondary"
                 }
             >
                 Home
@@ -36,7 +36,7 @@ const Navbar = () => {
             <NavLink
                 to="/apartment"
                 className={({ isActive }) =>
-                    isActive ? "text-blue-600 font-semibold" : "hover:text-blue-500"
+                    isActive ? "text-primary font-semibold" : "hover:text-blue-800"
                 }
             >
                 Apartment

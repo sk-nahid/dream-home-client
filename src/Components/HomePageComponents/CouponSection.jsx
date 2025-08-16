@@ -35,7 +35,7 @@ const CouponSection = () => {
               key={index}
               className={`relative card shadow-lg border-2 transition-all duration-300 ${
                 coupon.valid
-                  ? "border-primary bg-secondary hover:shadow-accent-content"
+                  ? "border-primary bg-secondary/70 hover:shadow-accent-content"
                   : "border-gray-300 bg-gray-100 opacity-70"
               }`}
             >
@@ -47,9 +47,9 @@ const CouponSection = () => {
                 )}
               </div>
               <div className="card-body flex flex-col items-center">
-                <div className="flex items-center text-primary-content gap-2 mb-2">
+                <div className="flex items-center  gap-2 mb-2">
                   {/* <FaPercent className="text-3xl text-primary" /> */}
-                  <span className="text-3xl font-bold text-primary-content drop-shadow">{coupon.percentage}% OFF</span>
+                  <span className="text-3xl font-bold text-accent-content drop-shadow">{coupon.percentage}% OFF</span>
                 </div>
                 <div className="mb-2  text-center font-medium">{coupon.description}</div>
                 <div className="mt-2 flex items-center gap-2">

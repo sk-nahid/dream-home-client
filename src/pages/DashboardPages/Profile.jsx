@@ -38,8 +38,6 @@ const Profile = () => {
     if (profile?.role === 'admin') {
         return (
             <div>
-                
-
                 <AdminProfile profile={profile}></AdminProfile>
             </div>
         )

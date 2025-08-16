@@ -18,7 +18,7 @@ const MemberProfile = ({ profile }) => {
   const agreement = memberData[0]; // Assuming only one active agreement per member
 
   return (
-    <div className="max-w-xl mx-auto bg-base-100 rounded-lg shadow-md p-6 space-y-4">
+    <div className="max-w-xl mx-auto bg-base-100 rounded-lg shadow-md  p-6 space-y-4">
       {/* User Info */}
       <div className="text-center">
         <div className="avatar mb-4">
@@ -32,12 +32,12 @@ const MemberProfile = ({ profile }) => {
 
       {/* Rented Apartment Info */}
       {agreement ? (
-        <div className="bg-gray-50 rounded-lg p-4 border border-base-200 space-y-2">
-          <h3 className="text-lg font-semibold text-primary">Rented Apartment Info</h3>
-          <p><span className="font-medium">Floor:</span> {agreement.floor}</p>
-          <p><span className="font-medium">Block:</span> {agreement.block}</p>
-          <p><span className="font-medium">Apartment No:</span> {agreement.apartmentNo}</p>
-          <p><span className="font-medium">Rent:</span> ${agreement.rentUSD}</p>
+        <div className="bg-base-300 text-accent-content rounded-lg p-4 border border-base-200 space-y-2">
+          <h3 className="text-lg font-semibold text-accent">Rented Apartment Info</h3>
+          <p><span className="font-medium ">Floor:</span> {agreement.floor}</p>
+          <p><span className="font-medium ">Block:</span> {agreement.block}</p>
+          <p><span className="font-medium ">Apartment No:</span> {agreement.apartmentNo}</p>
+          <p><span className="font-medium ">Rent:</span> ${agreement.rentUSD}</p>
           <p>
             <span className="font-medium">Agreement Accepted:</span>{' '}
             {new Date(agreement.createAt).toLocaleDateString()}

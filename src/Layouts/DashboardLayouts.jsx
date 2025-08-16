@@ -59,7 +59,7 @@ const DashboardLayout = () => {
       {/* Sidebar */}
       <div className="drawer-side z-50">
         <label htmlFor="dashboard-drawer" className="drawer-overlay"></label>
-        <aside className="w-64 min-h-full bg-base-200 p-5 flex flex-col justify-between">
+        <aside className="w-64 min-h-full bg-base-300 p-5 flex flex-col justify-between">
           {/* Top logo & menu */}
           <div>
             <Link to="/" className="text-2xl font-bold text-primary mb-6 block">

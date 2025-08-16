@@ -21,8 +21,8 @@ const UserProfile = ({profile}) => {
       </div>
 
       
-        <div className="bg-gray-50 rounded-lg p-4 border border-base-200 space-y-2">
-          <h3 className="text-lg font-semibold text-primary">Rented Apartment Info</h3>
+        <div className="bg-base-300 rounded-lg p-4 border border-base-200 space-y-2">
+          <h3 className="text-lg font-semibold text-accent">Rented Apartment Info</h3>
           <p><span className="font-medium">Floor:</span> N/A</p>
           <p><span className="font-medium">Block:</span> N/A</p>
           <p><span className="font-medium">Apartment No:</span> N/A</p>
