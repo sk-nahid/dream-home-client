@@ -4,6 +4,7 @@ import { FaUserCircle } from "react-icons/fa";
 import logo from '../../assets/dream-home-logo.png'
 import useAuth from "../../Hooks/useAuth";
 import { toast} from "react-toastify";
+import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {
     const { user, logOut } = useAuth()
@@ -58,6 +59,9 @@ const Navbar = () => {
                 <div className="hidden md:flex flex-1 gap-6 mx-auto">{navLinks}</div>
 
                 {/* Right: Auth buttons */}
+                <div className="mx-6">
+                    <ThemeToggle></ThemeToggle>
+                </div>
                 <div className="flex-none">
                     {!user ? (
                         <Link to="/login">

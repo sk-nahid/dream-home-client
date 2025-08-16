@@ -20,7 +20,7 @@ const CouponSection = () => {
   };
 
   return (
-    <div className="bg-gradient-to-br from-blue-50 to-purple-100 py-16 px-4 md:px-10 min-h-[60vh]">
+    <div className="bg-base-100 py-16 px-4 md:px-10 min-h-[60vh]">
       <div className="max-w-7xl mx-auto">
         <h2 className="text-4xl font-extrabold text-primary text-center mb-10 drop-shadow-lg">
           🎁 Save More With Our Coupons!
@@ -33,9 +33,9 @@ const CouponSection = () => {
           {coupons.map((coupon, index) => (
             <div
               key={index}
-              className={`relative card shadow-xl border-2 transition-all duration-300 ${
+              className={`relative card shadow-lg border-2 transition-all duration-300 ${
                 coupon.valid
-                  ? "border-green-400 bg-white hover:shadow-green-200"
+                  ? "border-primary bg-secondary hover:shadow-accent"
                   : "border-gray-300 bg-gray-100 opacity-70"
               }`}
             >
@@ -47,18 +47,18 @@ const CouponSection = () => {
                 )}
               </div>
               <div className="card-body flex flex-col items-center">
-                <div className="flex items-center gap-2 mb-2">
+                <div className="flex items-center text-primary-content gap-2 mb-2">
                   {/* <FaPercent className="text-3xl text-primary" /> */}
-                  <span className="text-3xl font-bold text-primary drop-shadow">{coupon.percentage}% OFF</span>
+                  <span className="text-3xl font-bold text-primary-content drop-shadow">{coupon.percentage}% OFF</span>
                 </div>
-                <div className="mb-2 text-gray-600 text-center font-medium">{coupon.description}</div>
+                <div className="mb-2  text-center font-medium">{coupon.description}</div>
                 <div className="mt-2 flex items-center gap-2">
-                  <code className="bg-primary/10 text-primary px-4 py-2 rounded font-mono text-lg tracking-widest border border-primary/20">
+                  <code className=" bg-purple-300 px-4 py-2 rounded font-mono text-lg tracking-widest border border-primary/20">
                     {coupon.code}
                   </code>
                   <button
                     onClick={() => handleCopy(coupon.code)}
-                    className="btn btn-sm btn-outline btn-primary flex items-center gap-1"
+                    className="btn btn-sm btn-outline btn-accent flex items-center gap-1"
                     disabled={!coupon.valid}
                   >
                     <FaRegCopy /> Copy

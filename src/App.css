@@ -9,64 +9,66 @@
   default: true;
   color-scheme: light;
 
-  --color-primary: #3B82F6; /* Royal Blue */
+  --color-primary: #3e2768;
   --color-primary-content: #ffffff;
 
-  --color-secondary: #ffffff; /* Card/Section BG */
-  --color-secondary-content: #1E293B;
+  --color-secondary: #603b6d;
+  --color-secondary-content: #ffffff;
 
-  --color-accent: #10B981; /* Emerald - Success, Coupon, etc. */
-  --color-accent-content: #ffffff;
+  --color-accent: #ffb703;
+  --color-accent-content: #1a1700;
 
-  --color-base-100: #F9FAFB; /* Soft Gray - Page BG */
-  --color-base-200: #ffffff; /* Card background */
-  --color-base-300: #E5E7EB; /* Border / Divider */
-  --color-base-content: #1E293B; /* Slate-900 - Primary text */
+  --color-base-100: #fefefe; /* Page background */
+  --color-base-200: #f8f9fa; /* Cards slightly different */
+  --color-base-300: #e5e7eb; /* Borders/dividers */
+  --color-base-content: #1a1700; /* Text color */
 
-  --color-neutral: #6B7280; /* Gray-600 - Secondary text */
+  --color-neutral: #6B7280;
   --color-neutral-content: #ffffff;
 
-  --color-info: #3B82F6; /* Info color same as primary */
-  --color-success: #10B981; /* Emerald Green */
-  --color-warning: #F59E0B; /* Amber */
-  --color-error: #EF4444; /* Red */
+  --color-info: #3B82F6;
+  --color-success: #06d6a0;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
 
   /* Text colors */
-  --color-text-primary: #1E293B;    /* Heading, main text (Slate-900) */
-  --color-text-secondary: #6B7280;  /* Paragraphs, less important (Gray-600) */
+  --color-text-primary: #1a1700;
+  --color-text-secondary: #6B7280;
 }
 
-/* Dark Theme: sonartori-dark */
+/* Dark Theme */
 @plugin "daisyui/theme" {
   name: "dream-home-dark";
   color-scheme: dark;
 
-  --color-primary: #38BDF8; /* Sky Blue */
-  --color-primary-content: #0F172A;
+  --color-primary: #ae97d8;
+  --color-primary-content: #0a0900;
 
-  --color-secondary: #1E293B; /* Card BG */
-  --color-secondary-content: #F1F5F9;
+  --color-secondary: #603b6d;
+  --color-secondary-content: #fffce5;
 
-  --color-accent: #34D399; /* Light Green - Accent/success */
-  --color-accent-content: #0F172A;
+  --color-accent: #ffb703;
+  --color-accent-content: #fffce5;
 
-  --color-base-100: #0F172A; /* Dark Slate - Page BG */
-  --color-base-200: #1E293B; /* Card BG */
-  --color-base-300: #4B5563; /* Border/divider */
-  --color-base-content: #F1F5F9; /* Text primary */
+  --color-base-100: #14161a; /* Page background */
+  --color-base-200: #202731;
+  --color-base-300: #4B5563;
+  --color-base-content: #fffce5;
 
-  --color-neutral: #9CA3AF; /* Text secondary */
-  --color-neutral-content: #0F172A;
+  --color-neutral: #9CA3AF;
+  --color-neutral-content: #0a0900;
 
-  --color-info: #0EA5E9; /* Cyan blue - Info */
-  --color-success: #34D399; /* Green - Success */
-  --color-warning: #FBBF24; /* Yellow - Warning */
-  --color-error: #F87171; /* Rose - Error */
+  --color-info: #0EA5E9;
+  --color-success: #06d6a0;
+  --color-warning: #FBBF24;
+  --color-error: #F87171;
 
   /* Text colors */
-  --color-text-primary: #F1F5F9;    /* Headings, main text (Gray-100) */
-  --color-text-secondary: #9CA3AF;  /* Paragraphs, hint text (Gray-400) */
+  --color-text-primary: #fffce5;
+  --color-text-secondary: #9CA3AF;
 }
+
+
 
 .inter-font {
   font-family: "Inter", sans-serif;

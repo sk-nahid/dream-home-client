@@ -64,7 +64,7 @@ const Banner = () => {
                       <button className="btn btn-primary mr-4">{slide.btn1}</button>
                     </Link>
                     <Link to="/register">
-                      <button className="btn btn-outline">{slide.btn2}</button>
+                      <button className="btn btn-outline btn-accent">{slide.btn2}</button>
                     </Link>
                   </div>
                 </div>
