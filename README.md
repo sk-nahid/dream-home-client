@@ -1,7 +1,7 @@
 # 🏢 Building Management System
 
 **🔗 Live Site:** [https://fir-auth-195ec.web.app/](https://fir-auth-195ec.web.app/)
-**🔗 Backend:** [https://github.com/Programming-Hero-Web-Course4/b11a12-server-side-sk-nahid/](https://github.com/Programming-Hero-Web-Course4/b11a12-server-side-sk-nahid/)
+**🔗 Backend:** [https://github.com/sk-nahid/dream-home-server/)
 
 A full-featured web application to manage a **single apartment building**, built for users, tenants (members), and admins. This system handles apartment listings, rent agreements, payments, announcements, and coupons — with secure authentication, responsive design, and real-time data management.
 
