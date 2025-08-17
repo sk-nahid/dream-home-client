@@ -15,7 +15,7 @@ const CouponsForm = ({ isOpen, onClose, onSubmit }) => {
 
     return (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
-            <div className="bg-white rounded-lg shadow-lg p-8 w-full max-w-md relative">
+            <div className="bg-base-300 rounded-lg shadow-lg p-8 w-full max-w-md relative">
                 <button
                     className="absolute top-2 right-2 text-xl font-bold text-gray-500 hover:text-gray-800"
                     onClick={onClose}

@@ -60,7 +60,7 @@ const Banner = () => {
                     ))}
                   </ul>
                   <div className="mt-6">
-                    <Link to="/">
+                    <Link to="/apartment">
                       <button className="btn btn-primary mr-4">{slide.btn1}</button>
                     </Link>
                     <Link to="/register">

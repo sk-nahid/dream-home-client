@@ -9,7 +9,7 @@ const DashboardLayout = () => {
   const { user, logOut, loading } = useAuth();
   const axiosSecure = useAxiosSecure();
   const queryClient = useQueryClient();
-  // const navigate = useNavigate();
+  const navigate = useNavigate();
 
 
   const { data: userData, isLoading } = useQuery({
@@ -30,6 +30,7 @@ const DashboardLayout = () => {
 
   const handleLogout = async () => {
     await logOut();
+    navigate("/")
 
   };
 
