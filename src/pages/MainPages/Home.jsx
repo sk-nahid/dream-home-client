@@ -6,6 +6,7 @@ import AddressSection from '../../Components/HomePageComponents/AddressSection';
 import ContactUs from '../../Components/HomePageComponents/ContactUs';
 import ReviewSection from '../../Components/HomePageComponents/ReviewSection';
 import HowToBook from '../../Components/HomePageComponents/HowToBook';
+import SubscribeSection from '../../Components/HomePageComponents/SubscribeSection';
 
 const Home = () => {
     return (
@@ -17,6 +18,7 @@ const Home = () => {
             <CouponSection></CouponSection>
             <AddressSection></AddressSection>
             <ContactUs></ContactUs>
+            <SubscribeSection></SubscribeSection>
         </div>
     );
 };
